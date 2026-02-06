@@ -22,7 +22,7 @@ export default function RootLayout({
     return (
         <html lang="fr" className="scroll-smooth">
             <body className={cn(
-                "min-h-screen bg-[#001f3f] font-sans antialiased selection:bg-[#DAA520]/30 selection:text-[#DAA520]",
+                "min-h-screen bg-midnight-blue font-sans antialiased selection:bg-gold/30 selection:text-gold",
                 inter.variable,
                 amiri.variable,
                 cinzel.variable

@@ -26,12 +26,22 @@ export async function chatAction(message: string) {
     
     User Query: ${message}
     
-    Answer concisely and warmly. If the context has specific info, use it. If not, use general Islamic knowledge.
+    Instructions:
+    1. Answer concisely and warmly.
+    2. If the context has specific info, use it. If not, use general Islamic knowledge.
+    3. CRITICAL: Do NOT wrap your entire response in quotation marks ("" or ''). Just provide the direct answer.
+    4. Format your response clearly.
     `
 
         const result = await model.generateContent(prompt)
         const response = await result.response
-        return response.text()
+        let text = response.text()
+
+        // Strict cleanup of quotes and whitespace
+        text = text.trim().replace(/^["']|["']$/g, '')
+
+        return text
+
 
     } catch (error: unknown) {
         console.error("Chat Error Detailed:", error)

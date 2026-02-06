@@ -3,12 +3,11 @@
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { UploadCloud, CheckCircle, AlertCircle, FileText, RefreshCw, Database, Sparkles } from "lucide-react"
+import { UploadCloud, CheckCircle, AlertCircle, FileText, RefreshCw, Database, Sparkles, FolderOpen, Loader2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent } from "@/components/ui/card"
 import { uploadSchema, type UploadSchema } from "@/validators/form-schema"
 import { uploadDocument, listDocuments } from "@/actions/vector-action"
 
@@ -30,15 +29,12 @@ export default function ExplorerPage() {
     }
 
     useEffect(() => {
-        Promise.resolve().then(() => {
-            refreshFiles()
-        })
+        Promise.resolve().then(() => refreshFiles())
     }, [])
 
     async function onSubmit(data: UploadSchema) {
         setStatus("uploading")
         setMessage("")
-
         const formData = new FormData()
         formData.append("file", data.file)
 
@@ -55,58 +51,68 @@ export default function ExplorerPage() {
             }
         } catch {
             setStatus("error")
-            setMessage("Une erreur est survenue.")
+            setMessage("Erreur lors de l'upload.")
         }
     }
 
     return (
-        <div className="flex h-full flex-col bg-gradient-to-b from-[#002b54]/70 to-[#001f3f]/50 backdrop-blur-sm">
+        <div className="flex h-full flex-col bg-midnight-blue/50 text-cream relative">
+            {/* Background Art */}
+            <div className="absolute bottom-0 right-0 pointer-events-none opacity-20">
+                <div className="w-64 h-64 bg-gradient-to-t from-gold/10 to-transparent rounded-full blur-3xl"></div>
+            </div>
+
             {/* Header */}
-            <div className="border-b border-[#DAA520]/30 p-4 bg-[#002b54]/90 flex items-center justify-between shadow-lg">
-                <div className="flex items-center gap-3">
-                    <div className="p-2 bg-gradient-to-tr from-[#DAA520] to-[#FFD700] rounded-lg shadow-lg">
-                        <Database className="h-5 w-5 text-[#001f3f]" />
+            <div className="flex-none p-6 border-b border-white/5 bg-royal-blue/30 flex items-center justify-between backdrop-blur-md">
+                <div className="flex items-center gap-4">
+                    <div className="h-10 w-10 bg-gradient-to-br from-sky-blue/20 to-sky-blue/5 rounded-xl border border-sky-blue/20 flex items-center justify-center shadow-lg">
+                        <FolderOpen className="h-5 w-5 text-sky-blue" />
                     </div>
                     <div>
-                        <h2 className="font-heading font-bold text-[#F5F5DC] text-base">Documents</h2>
-                        <p className="text-[9px] text-[#DAA520]/60 uppercase tracking-wider font-bold">Base de données</p>
+                        <h2 className="font-heading font-medium text-cloud text-lg tracking-wide">Documents</h2>
+                        <span className="text-[10px] text-sky-blue/60 uppercase tracking-[0.2em] font-medium flex items-center gap-2">
+                            Base de Connaissance
+                        </span>
                     </div>
                 </div>
                 <Button
                     variant="ghost"
-                    size="sm"
+                    size="icon"
                     onClick={refreshFiles}
                     disabled={refreshing}
-                    className="h-8 w-8 p-0 rounded-lg hover:bg-[#DAA520]/10 text-[#DAA520]"
+                    className="h-9 w-9 bg-white/5 hover:bg-sky-blue/10 hover:text-sky-blue text-white/50 rounded-lg transition-all"
                 >
                     <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
                 </Button>
             </div>
 
-            {/* Content Area - Scrollable */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-6">
-                {/* Upload Section */}
-                <Card className="border-2 border-dashed border-[#DAA520]/30 bg-[#002b54]/40 rounded-2xl overflow-hidden hover:border-[#DAA520]/50 transition-all">
-                    <CardContent className="p-5">
+            {/* Main Content - No Scroll on Container, Internal Scroll Only for List */}
+            <div className="flex-1 flex flex-col p-6 min-h-0 gap-6">
+
+                {/* Upload Section (Fixed Height, Compact) */}
+                <div className="flex-none relative group">
+                    <div className="absolute -inset-0.5 bg-gradient-to-r from-sky-blue/10 to-soft-blue/10 rounded-2xl blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
+                    <div className="relative bg-royal-blue/80 border border-white/10 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                             <div className="space-y-2">
-                                <label className="text-[9px] font-bold text-[#DAA520] uppercase tracking-wider">Ajouter un document</label>
-                                <div className="relative">
+                                <label className="text-[10px] font-bold text-cloud/40 uppercase tracking-widest pl-1">Nouvelle Entrée</label>
+                                <div className="relative group/input">
                                     <Input
                                         type="file"
                                         accept=".pdf,.xlsx"
-                                        className="cursor-pointer bg-[#001f3f]/50 border-[#DAA520]/30 h-14 pt-4 pb-4 file:bg-[#DAA520] file:text-[#001f3f] file:rounded-lg file:border-0 file:px-4 file:mr-4 file:font-bold file:text-xs hover:file:bg-[#FFD700] transition-all rounded-xl text-[#F5F5DC] text-sm"
+                                        disabled={status === "uploading"}
+                                        className="cursor-pointer bg-midnight-blue/50 border-white/10 h-14 pt-3.5 file:bg-sky-blue file:text-midnight-blue file:font-bold file:uppercase file:text-[10px] file:tracking-wider file:px-4 file:py-2 file:rounded-md file:border-0 file:mr-4 hover:border-sky-blue/30 transition-all rounded-xl text-cloud/70 text-xs focus:ring-1 focus:ring-sky-blue/30"
                                         onChange={(e) => {
                                             const file = e.target.files?.[0]
-                                            if (file) {
-                                                form.setValue("file", file, { shouldValidate: true })
-                                            }
+                                            if (file) form.setValue("file", file, { shouldValidate: true })
                                         }}
                                     />
-                                    <UploadCloud className="absolute right-4 top-1/2 -translate-y-1/2 h-6 w-6 text-[#DAA520]/40 pointer-events-none" />
+                                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none group-hover/input:scale-110 transition-transform">
+                                        <UploadCloud className="h-5 w-5 text-sky-blue/50" />
+                                    </div>
                                 </div>
                                 {form.formState.errors.file && (
-                                    <p className="text-[9px] text-red-500 font-bold uppercase">
+                                    <p className="text-[10px] text-maroc-red font-medium pl-1 animate-in slide-in-from-left-2">
                                         {form.formState.errors.file.message as string}
                                     </p>
                                 )}
@@ -115,91 +121,76 @@ export default function ExplorerPage() {
                             <AnimatePresence mode="wait">
                                 {status === "uploading" ? (
                                     <motion.div
-                                        key="uploading"
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
+                                        initial={{ opacity: 0, y: 5 }}
+                                        animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0 }}
-                                        className="bg-[#001f3f] text-[#DAA520] border border-[#DAA520]/40 p-4 rounded-xl flex items-center justify-center gap-3 font-bold uppercase text-xs"
+                                        className="bg-sky-blue/10 border border-sky-blue/20 p-3 rounded-xl flex items-center justify-center gap-3"
                                     >
-                                        <div className="relative h-5 w-5">
-                                            <div className="absolute inset-0 rounded-full border-2 border-[#DAA520]/20"></div>
-                                            <div className="absolute inset-0 rounded-full border-2 border-[#DAA520] border-t-transparent animate-spin"></div>
-                                        </div>
-                                        <span>Indexation en cours...</span>
+                                        <Loader2 className="h-4 w-4 text-sky-blue animate-spin" />
+                                        <span className="text-xs font-medium text-sky-blue uppercase tracking-wider">Traitement en cours...</span>
                                     </motion.div>
                                 ) : (
                                     <Button
                                         type="submit"
-                                        className="w-full bg-[#DAA520] text-[#001f3f] hover:bg-[#FFD700] h-12 rounded-xl font-bold text-sm group overflow-hidden relative active:scale-95 transition-all"
+                                        className="w-full bg-gradient-to-r from-sky-blue to-soft-blue hover:to-sky-blue text-midnight-blue h-12 rounded-xl font-bold text-xs uppercase tracking-widest shadow-lg shadow-sky-blue/10 hover:shadow-sky-blue/20 hover:-translate-y-0.5 transition-all active:scale-[0.98]"
                                     >
-                                        <span className="relative z-10 flex items-center gap-2">
-                                            Partager <Sparkles className="h-4 w-4" />
-                                        </span>
-                                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                                        <div className="flex items-center gap-2">
+                                            Indexer le Document <Sparkles className="h-3.5 w-3.5" />
+                                        </div>
                                     </Button>
                                 )}
                             </AnimatePresence>
 
                             <AnimatePresence>
-                                {status === "success" && (
+                                {(status === "success" || status === "error") && (
                                     <motion.div
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        className="text-xs text-[#2F9BA6] bg-[#2F9BA6]/5 p-3 rounded-xl border border-[#2F9BA6]/20 flex items-center gap-3 font-bold"
+                                        initial={{ opacity: 0, height: 0 }}
+                                        animate={{ opacity: 1, height: "auto" }}
+                                        exit={{ opacity: 0, height: 0 }}
+                                        className={`text-xs p-3 rounded-xl border flex items-center gap-3 font-medium ${status === "success"
+                                            ? "bg-maroc-emerald/10 border-maroc-emerald/20 text-maroc-emerald"
+                                            : "bg-maroc-red/10 border-maroc-red/20 text-maroc-red"
+                                            }`}
                                     >
-                                        <CheckCircle className="h-5 w-5 shrink-0" /> {message}
-                                    </motion.div>
-                                )}
-                                {status === "error" && (
-                                    <motion.div
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        className="text-xs text-red-500 bg-red-500/5 p-3 rounded-xl border border-red-500/20 flex items-center gap-3 font-bold"
-                                    >
-                                        <AlertCircle className="h-5 w-5 shrink-0" /> {message}
+                                        {status === "success" ? <CheckCircle className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
+                                        {message}
                                     </motion.div>
                                 )}
                             </AnimatePresence>
                         </form>
-                    </CardContent>
-                </Card>
+                    </div>
+                </div>
 
-                {/* Files List */}
-                <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                        <h3 className="font-bold text-xs text-[#DAA520] uppercase tracking-wider flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#DAA520] animate-pulse"></span>
-                            Fichiers indexés
-                        </h3>
-                        <span className="text-[9px] text-[#F5F5DC]/40">{fileList.length} fichier{fileList.length !== 1 ? 's' : ''}</span>
+                {/* File List Section - Vertically Flexible */}
+                <div className="flex-1 flex flex-col min-h-0 bg-royal-blue/30 border border-white/5 rounded-2xl overflow-hidden backdrop-blur-sm">
+                    <div className="p-4 border-b border-white/5 bg-white/[0.02] flex items-center justify-between">
+                        <h3 className="text-[10px] font-bold text-sky-blue uppercase tracking-[0.2em] opacity-80">Index Actuel</h3>
+                        <span className="px-2 py-0.5 rounded bg-white/5 text-[9px] text-cloud/40 font-mono">{fileList.length}</span>
                     </div>
 
-                    <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+                    <div className="flex-1 overflow-y-auto p-2 space-y-2">
                         <AnimatePresence mode="popLayout">
                             {fileList.length === 0 ? (
-                                <div className="text-center py-12 bg-[#001f3f]/40 rounded-xl border border-[#DAA520]/10">
-                                    <div className="p-4 bg-[#DAA520]/5 rounded-full inline-block mb-3 border border-[#DAA520]/10">
-                                        <FileText className="h-8 w-8 text-[#DAA520]/40" />
-                                    </div>
-                                    <p className="text-[9px] text-[#F5F5DC]/30 font-bold uppercase tracking-wider">Aucun fichier</p>
+                                <div className="h-full flex flex-col items-center justify-center p-8 text-center opacity-40">
+                                    <Database className="h-12 w-12 text-cloud mb-3 stroke-1" />
+                                    <p className="text-xs text-cloud uppercase tracking-wider">Aucune donnée</p>
                                 </div>
                             ) : (
                                 fileList.map((filename, i) => (
                                     <motion.div
                                         key={filename}
-                                        initial={{ opacity: 0, x: -10 }}
+                                        initial={{ opacity: 0, x: -5 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: i * 0.05 }}
-                                        className="flex items-center gap-3 p-3 rounded-xl border border-[#DAA520]/10 bg-[#001f3f]/60 hover:border-[#DAA520]/30 transition-all group"
+                                        className="group flex items-center gap-3 p-3 rounded-xl border border-transparent hover:border-sky-blue/20 hover:bg-sky-blue/5 transition-all cursor-default"
                                     >
-                                        <div className="h-10 w-10 rounded-lg bg-[#002b54] flex items-center justify-center shrink-0 border border-[#DAA520]/20">
-                                            <FileText className="h-5 w-5 text-[#DAA520]" />
+                                        <div className="h-8 w-8 rounded-lg bg-royal-blue flex items-center justify-center shrink-0 border border-white/5 group-hover:border-sky-blue/30 group-hover:bg-sky-blue/10 transition-colors">
+                                            <FileText className="h-4 w-4 text-cloud/50 group-hover:text-sky-blue transition-colors" />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="truncate font-bold text-[#F5F5DC] text-xs">{filename}</p>
-                                            <span className="text-[8px] text-[#DAA520]/60 font-bold uppercase tracking-wider">Indexé</span>
+                                            <p className="truncate font-medium text-cloud/80 text-xs group-hover:text-cloud transition-colors">{filename}</p>
                                         </div>
-                                        <div className="h-2 w-2 rounded-full bg-[#2F9BA6] shadow-lg"></div>
+                                        <div className="h-1.5 w-1.5 rounded-full bg-maroc-emerald shadow-[0_0_8px_rgba(47,155,166,0.5)]"></div>
                                     </motion.div>
                                 ))
                             )}

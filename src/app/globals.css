@@ -1,19 +1,63 @@
 @import "tailwindcss";
 
+@theme {
+    /* Ramadan Spirit Palette - Inspired by imagery */
+    --color-midnight-blue: #0A1E2C;
+    /* Very deep navy */
+    --color-royal-blue: #16364D;
+    /* Deep navy for cards */
+    --color-sky-blue: #38BDF8;
+    /* Bright sky blue for accents */
+    --color-soft-blue: #7DD3FC;
+    /* Soft light blue for gradients */
+    --color-cloud: #F8FAFC;
+    /* Off-white for text */
+
+    /* Semantic Mappings */
+    --color-primary: var(--color-sky-blue);
+    --color-accent: var(--color-soft-blue);
+
+    --font-heading: 'Cinzel', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
 @layer base {
     :root {
-        --color-maroc-red: #EB2411;
-        --color-maroc-emerald: #2F9BA6;
-        --color-maroc-gold: #DAA520;
-        --color-maroc-sand: #F5F5DC;
-        --color-maroc-deep: #001f3f;
-        --color-luxe-indigo: #4B0082;
+        --background: 204 63% 11%;
+        --foreground: 210 40% 98%;
+
+        --card: 204 55% 19%;
+        --card-foreground: 210 40% 98%;
+
+        --popover: 204 63% 11%;
+        --popover-foreground: 210 40% 98%;
+
+        --primary: 199 89% 60%;
+        --primary-foreground: 204 63% 11%;
+
+        --secondary: 204 55% 19%;
+        --secondary-foreground: 210 40% 98%;
+
+        --muted: 204 30% 25%;
+        --muted-foreground: 215 20% 65%;
+
+        --accent: 199 89% 75%;
+        --accent-foreground: 204 63% 11%;
+
+        --border: 204 55% 25%;
+        --input: 204 55% 25%;
+        --ring: 199 89% 60%;
+
+        --radius: 1.25rem;
     }
 
     body {
-        background-color: #001f3f;
-        color: #F5F5DC;
-        font-family: var(--font-inter), system-ui, sans-serif;
+        @apply bg-midnight-blue text-cloud font-sans antialiased;
+        background-image:
+            radial-gradient(circle at 50% 0%, #16364D 0%, #0A1E2C 100%),
+            url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+        background-attachment: fixed;
+        min-height: 100vh;
     }
 
     h1,
@@ -22,70 +66,39 @@
     h4,
     h5,
     h6 {
-        font-family: var(--font-amiri), serif;
-        color: var(--color-maroc-gold);
-        letter-spacing: 0.025em;
+        @apply font-heading text-sky-blue tracking-wider font-bold;
     }
 }
 
-.glass-card {
-    background-color: rgba(0, 31, 63, 0.4);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(218, 165, 32, 0.2);
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
-}
-
-.gold-gradient-text {
-    background-image: linear-gradient(to right, #FFD700, #DAA520, #FFD700);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.premium-button {
-    position: relative;
-    overflow: hidden;
-    transition: all 0.5s;
-    background-color: #DAA520;
-    color: #001f3f;
-    font-weight: 700;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 20px -2px rgba(218, 165, 32, 0.3);
-}
-
-.premium-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 30px rgba(218, 165, 32, 0.4);
-}
-
-.moroccan-pattern {
-    background-image: radial-gradient(circle at 2px 2px, rgba(218, 165, 32, 0.1) 1px, transparent 0);
-    background-size: 40px 40px;
-    opacity: 0.2;
-}
-
-.shadow-gold {
-    box-shadow: 0 4px 20px -2px rgba(218, 165, 32, 0.3);
-}
-
-.shadow-luxe {
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0px);
+@layer utilities {
+    .glass-card {
+        background: rgba(22, 54, 77, 0.45);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(125, 211, 252, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
     }
 
-    50% {
-        transform: translateY(-10px);
+    .luxe-button {
+        @apply rounded-full shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 px-8 py-3 font-semibold;
+        background: linear-gradient(135deg, #38BDF8 0%, #7DD3FC 100%);
+        color: #0A1E2C;
     }
 
-    100% {
-        transform: translateY(0px);
+    .luxe-card {
+        @apply shadow-xl border border-white/10 p-8 rounded-[2rem] bg-royal-blue/40;
+        backdrop-filter: blur(10px);
     }
-}
 
-.animate-float {
-    animation: float 6s ease-in-out infinite;
+    .moon-glow {
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+    }
+
+    .text-glow {
+        text-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .premium-gradient {
+        background: linear-gradient(180deg, #16364D 0%, #0A1E2C 100%);
+    }
 }
