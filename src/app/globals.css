@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+    :root {
+        --color-maroc-red: #EB2411;
+        --color-maroc-emerald: #2F9BA6;
+        --color-maroc-gold: #DAA520;
+        --color-maroc-sand: #F5F5DC;
+        --color-maroc-deep: #001f3f;
+        --color-luxe-indigo: #4B0082;
+    }
+
+    body {
+        background-color: #001f3f;
+        color: #F5F5DC;
+        font-family: var(--font-inter), system-ui, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-amiri), serif;
+        color: var(--color-maroc-gold);
+        letter-spacing: 0.025em;
+    }
+}
+
+.glass-card {
+    background-color: rgba(0, 31, 63, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(218, 165, 32, 0.2);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.gold-gradient-text {
+    background-image: linear-gradient(to right, #FFD700, #DAA520, #FFD700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.premium-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s;
+    background-color: #DAA520;
+    color: #001f3f;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 20px -2px rgba(218, 165, 32, 0.3);
+}
+
+.premium-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(218, 165, 32, 0.4);
+}
+
+.moroccan-pattern {
+    background-image: radial-gradient(circle at 2px 2px, rgba(218, 165, 32, 0.1) 1px, transparent 0);
+    background-size: 40px 40px;
+    opacity: 0.2;
+}
+
+.shadow-gold {
+    box-shadow: 0 4px 20px -2px rgba(218, 165, 32, 0.3);
+}
+
+.shadow-luxe {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
